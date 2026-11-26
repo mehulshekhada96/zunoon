@@ -4,5 +4,5 @@
  */
 
 export const BRAND_LOGO_URL = 'https://res.cloudinary.com/snzzqy9i/image/upload/v1794032887/zunoon/brand/logo.webp';
-export const BRAND_HERO_OG_URL = 'https://res.cloudinary.com/snzzqy9i/image/upload/v1794032888/zunoon/brand/hero.webp';
+export const BRAND_HERO_OG_URL = '/og-zunoon.jpg';
 

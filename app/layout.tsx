@@ -74,8 +74,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: BRAND_HERO_OG_URL,
-        width: 1200,
-        height: 630,
+        width: 1024,
+        height: 576,
         alt: 'Zunoon Club Community - A Celebration of Life',
       },
     ],
