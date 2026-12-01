@@ -107,6 +107,8 @@ export default function RootLayout({
   return (
     <html lang="gu" className={`${sans.variable} ${gujarati.variable}`} suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://res.cloudinary.com" />
+        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <StructuredData />
       </head>

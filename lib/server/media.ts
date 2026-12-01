@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {getAdminSession} from '@/lib/server/admin-auth';
 import {collections} from '@/lib/server/mongodb';
 import type {MediaAsset,PublicMedia} from '@/lib/media';
+import {optimizeCloudinaryUrl} from '@/lib/cloudinary-utils';
 
 type Settings={CLOUDINARY_CLOUD_NAME?:string;CLOUDINARY_API_KEY?:string;CLOUDINARY_API_SECRET?:string;ADMIN_EMAILS?:string};
 export function settings(){return process.env as Settings;}
@@ -20,9 +21,9 @@ export async function library(){return (await collections()).assets.find({},{pro
 export async function publicMedia():Promise<PublicMedia>{
  const db=await collections();const assignments=await db.assignments.find({}).toArray();const assets=await db.assets.find({id:{$in:assignments.map(a=>a.assetId)}},{projection:{_id:0}}).toArray();const records=assignments.flatMap(a=>{const asset=assets.find(i=>i.id===a.assetId);return asset?[{slot:a.slot,asset}]:[]});
  const result:PublicMedia={values:{},why:{},clubs:{},community:{},gallery:[],gallerySections:[]};
- for(const {slot,asset} of records){if(slot.startsWith('values.'))result.values[slot.slice(7)]={url:asset.url,alt:asset.alt};else if(slot.startsWith('why.'))result.why[slot.slice(4)]={url:asset.url,alt:asset.alt};else if(slot.startsWith('clubs.'))result.clubs[slot.slice(6)]={url:asset.url,alt:asset.alt};else if(slot.startsWith('community.'))result.community[slot.slice(10)]={url:asset.url,alt:asset.alt};else if(slot==='founder.profile'||slot==='founder')result.founder={url:asset.url,alt:asset.alt};else if(slot.startsWith('gallery.')){const {createdBy,...safe}=asset;void createdBy;result.gallery.push(safe as MediaAsset);}}
+ for(const {slot,asset} of records){const optUrl=optimizeCloudinaryUrl(asset.url);if(slot.startsWith('values.'))result.values[slot.slice(7)]={url:optUrl,alt:asset.alt};else if(slot.startsWith('why.'))result.why[slot.slice(4)]={url:optUrl,alt:asset.alt};else if(slot.startsWith('clubs.'))result.clubs[slot.slice(6)]={url:optUrl,alt:asset.alt};else if(slot.startsWith('community.'))result.community[slot.slice(10)]={url:optUrl,alt:asset.alt};else if(slot==='founder.profile'||slot==='founder')result.founder={url:optUrl,alt:asset.alt};else if(slot.startsWith('gallery.')){const {createdBy,...safe}=asset;void createdBy;result.gallery.push({...safe,url:optUrl} as MediaAsset);}}
  const directGallery=await db.assets.find({section:'gallery'},{projection:{_id:0}}).toArray();
- for(const a of directGallery){if(!result.gallery.some(g=>g.id===a.id)){const {createdBy,...safe}=a;void createdBy;result.gallery.push(safe as MediaAsset);}}
+ for(const a of directGallery){if(!result.gallery.some(g=>g.id===a.id)){const {createdBy,...safe}=a;void createdBy;result.gallery.push({...safe,url:optimizeCloudinaryUrl(safe.url)} as MediaAsset);}}
  result.gallery.sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
  const rawSecs=await db.gallerySections.find({}).toArray();
  const customSecs=rawSecs.map(s=>s.name);
