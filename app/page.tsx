@@ -166,6 +166,7 @@ export default function Home() {
   ];
 
   const join = `${wa}?text=${encodeURIComponent('Hello Zunoon Club! I would like to know more about annual membership and activities.')}`;
+  const membershipJoin = `${wa}?text=${encodeURIComponent(`Hello Zunoon Club! I would like to join the Annual Membership (₹${feeLabel}/year). Please share registration details.`)}`;
 
   return (
     <>
@@ -483,12 +484,14 @@ export default function Home() {
 
               <a
                 className="button"
-                href="/join/"
-
+                href={membershipJoin}
+                target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackEvent({ action: 'begin_checkout', category: 'Conversion', label: 'Membership Payment', value: feeRupees })}
+                onClick={() => trackEvent({ action: 'whatsapp_lead', category: 'Conversion', label: 'Membership WhatsApp Join', value: feeRupees })}
               >
-                {heading('Pay & Join Zunoon', 'પેમેન્ટ કરીને જોડાઓ', 'भुगतान करके जुड़ें')}<ArrowUpRight size={18} />
+                <WhatsAppIcon size={18} />
+                <span>{heading('Join on WhatsApp', 'વોટ્સએપ પર જોડાઓ', 'व्हाट्सएप पर जुड़ें')}</span>
+                <ArrowUpRight size={18} />
               </a>
 
               <div className="fee-note">
