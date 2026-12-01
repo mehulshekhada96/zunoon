@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Image, { ImageProps } from 'next/image';
+import { optimizeCloudinaryUrl } from '@/lib/cloudinary-utils';
 import './skeleton-image.css';
 
 interface SkeletonImageProps extends Omit<ImageProps, 'onLoad'> {
@@ -54,7 +55,7 @@ export default function SkeletonImage({
     >
       {!isLoaded && <div className="skeleton-shimmer" aria-hidden="true" />}
       <Image
-        src={src}
+        src={typeof src === 'string' ? optimizeCloudinaryUrl(src) : src}
         alt={alt || ''}
         fill={fill}
         width={width}

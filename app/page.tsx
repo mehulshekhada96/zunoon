@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import SkeletonImage from '@/components/skeleton-image';
 import { BRAND_LOGO_URL } from '@/lib/brand';
+import { optimizeCloudinaryUrl } from '@/lib/cloudinary-utils';
 import { ArrowUpRight, ArrowRight, Menu, X, Heart, Trophy, Handshake, TrendingUp, Palette, Sparkles, Check, Plus, Phone, Instagram, MapPin, ChevronLeft, ChevronRight, ChevronDown, Languages } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/icons';
 import { clubs, text, Lang, Words } from '@/lib/content';
@@ -667,7 +668,7 @@ export default function Home() {
             onTouchEnd={handleTouchEnd}
           >
             <div className="lightbox">
-              <Image src={filteredPhotos[photo].src} fill sizes="90vw" alt={filteredPhotos[photo].alt || 'Life at Zunoon'} priority />
+              <Image src={optimizeCloudinaryUrl(filteredPhotos[photo].src)} fill sizes="90vw" alt={filteredPhotos[photo].alt || 'Life at Zunoon'} priority />
             </div>
             <div className="lightbox-footer">
               <div className="lightbox-nav-row">
